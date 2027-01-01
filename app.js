@@ -430,19 +430,19 @@ function projectSrcset(project, format) {
 function renderProjects(filter = "all") {
   const visible = filter === "all" ? projects : projects.filter(project => project.category === filter);
   projectGrid.innerHTML = visible.map((project, index) => `
-    <article class="project-card${project.featured ? " project-card--featured" : ""} reveal" data-delay-step="${Math.min(index, 4)}">
+    <article class="story-project">
       <picture>
-        <source type="image/avif" srcset="${projectSrcset(project, "avif")}" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 48vw, (max-width: 1300px) 32vw, 400px">
-        <img class="project-image" src="${project.image}" srcset="${projectSrcset(project, "webp")}" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1050px) 48vw, (max-width: 1300px) 32vw, 400px" alt="${project.imageAlt}" loading="lazy" decoding="async" width="${project.imageWidth}" height="${project.imageHeight}">
+        <source type="image/avif" srcset="${projectSrcset(project, "avif")}" sizes="(max-width: 800px) 100vw, 60vw">
+        <img class="story-image" src="${project.image}" srcset="${projectSrcset(project, "webp")}" sizes="(max-width: 800px) 100vw, 60vw" alt="${project.imageAlt}" loading="lazy" decoding="async" width="${project.imageWidth}" height="${project.imageHeight}">
       </picture>
-      <div class="project-topline">
-        <span class="project-sector">${project.sector}</span>
-        <span class="project-type">${project.type}</span>
+      <div class="story-description"><div class="story-topline"><span>${String(index+1).padStart(2,"0")} / ${visible.length}</span>
+        <span class="story-sector">${project.sector}</span>
+        <span class="story-type">${project.type}</span>
       </div>
-      <div class="project-content">
+      <div class="story-content">
         <h3>${project.title}</h3>
         <p>${project.summary}</p>
-        <dl class="project-facts">
+        <dl class="story-facts">
           ${project.client ? `
             <div><dt>Client</dt><dd>${project.client}</dd></div>
             <div><dt>Scale</dt><dd>${project.metric}</dd></div>
@@ -452,10 +452,11 @@ function renderProjects(filter = "all") {
             <div><dt>Scope</dt><dd>${project.metric}</dd></div>
           `}
         </dl>
-        <div class="project-footer">
-          <span class="project-tools">${project.tools.slice(0, 3).join(" · ")}</span>
-          <a class="project-open" href="#work/${project.id}" data-project-id="${project.id}" aria-label="Open ${project.title} case study"><span aria-hidden="true">&#8599;</span></a>
+        <div class="story-footer">
+          <span class="story-tools">${project.tools.slice(0, 3).join(" · ")}</span>
+          <a class="story-open" href="#work/${project.id}" data-project-id="${project.id}" aria-label="Open ${project.title} case study">View case study &#8599;</a>
         </div>
+      </div>
       </div>
     </article>
   `).join("");
