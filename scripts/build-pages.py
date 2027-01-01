@@ -1,4 +1,4 @@
-﻿"""Stage tracked public files for GitHub Pages without private local material."""
+"""Stage tracked public files for GitHub Pages without private local material."""
 import html
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
-PAGES_URL = "https://benard10.github.io/my-portfolio-website/"
+PAGES_URL = "https://benard10.github.io/benardokelloportfolio/"
 VERCEL_URL = "https://benardokelloportfolio.vercel.app/"
 PUBLIC_FILES = ("index.html", "styles.css", "app.js", "init.js",
                 "robots.txt", "sitemap.xml", "site.webmanifest")
