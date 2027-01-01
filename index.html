@@ -28,6 +28,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/nyongoro-suitability.webp" as="image">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://js.arcgis.com/calcite-components/5.2/"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,8 +83,7 @@
         <span><strong>Benard</strong><small>Geospatial portfolio</small></span>
       </a>
 
-      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><calcite-icon icon="hamburger" scale="s" aria-hidden="true"></calcite-icon>
       </button>
 
       <div class="nav-links" id="nav-links">
@@ -99,16 +99,16 @@
             <span aria-hidden="true">◐</span>
             <span class="theme-toggle-label">Use light theme</span>
           </button>
-          <a href="#contact" class="button button-primary">Start a conversation</a>
+          <calcite-button href="#contact" class="calcite-cta" appearance="solid" icon-start="speech-bubble" scale="m">Start a conversation</calcite-button>
         </div>
       </div>
 
       <div class="nav-actions">
         <button class="icon-button" id="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 1 1 8.6 4 7 7 0 0 0 20 15.4Z"/></svg>
+          <calcite-icon icon="brightness" scale="s" aria-hidden="true"></calcite-icon>
+          <calcite-icon icon="moon" scale="s" aria-hidden="true"></calcite-icon>
         </button>
-        <a class="button button-small button-primary nav-cta" href="#contact">Start a conversation</a>
+        <calcite-button class="calcite-cta nav-cta" href="#contact" appearance="solid" icon-start="speech-bubble" scale="m">Start a conversation</calcite-button>
       </div>
     </nav>
   </header>
@@ -116,12 +116,11 @@
   <main id="main-content">
     <section id="home" class="story-cover">
       <div>
-        <p>Geospatial portfolio</p>
+        <p>Portfolio</p>
         <h1>Benard Okello</h1>
         <p>Geospatial Analyst &middot; Nairobi, Kenya</p>
       </div>
-      <a class="begin" href="#about" aria-label="Scroll to profile">&darr;</a>
-      <a class="credit" href="#work/nyongoro-suitability">Nyongoro Palm Oil Suitability &#8599;</a>
+      <a class="begin" href="#about" aria-label="Scroll to profile"><calcite-icon icon="arrow-down" scale="s" aria-hidden="true"></calcite-icon></a>
     </section>
 
     <section class="section" id="about">
@@ -130,8 +129,8 @@
           <h2>I transform geospatial data into <span>decision-ready solutions.</span></h2>
           <p class="intro-lede">From satellite imagery and field observations to spatial models and databases, I build analyses, maps, and tools that make complex conditions clear and actionable.</p>
           <div class="intro-actions">
-            <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
-            <button class="button button-secondary" type="button" data-resume-request>Request résumé</button>
+            <calcite-button class="calcite-cta" href="#work" appearance="solid" icon-start="arrow-down" scale="m">Explore selected work</calcite-button>
+            <calcite-button class="calcite-cta" type="button" data-resume-request appearance="outline" icon-start="file-text" scale="m">Request résumé</calcite-button>
           </div>
           <div class="intro-proof" aria-label="Professional highlights">
             <span><strong>10+</strong> years in GIS</span>
@@ -183,6 +182,17 @@
         <div class="section-heading split-heading reveal">
           <h2>Selected projects</h2>
           <p>Browse client projects, technical demonstrations, and concepts. Each case study explains my contribution and what the work delivered.</p>
+        </div>
+        <div class="featured-work" aria-labelledby="featured-work-title">
+          <div class="featured-heading">
+            <div><p class="kicker">A closer look</p><h3 id="featured-work-title">Featured work</h3></div>
+            <div class="featured-controls" role="group" aria-label="Browse featured work">
+              <calcite-button id="featured-previous" appearance="outline" icon-start="chevron-left" label="Previous featured project" type="button"></calcite-button>
+              <calcite-button id="featured-next" appearance="outline" icon-start="chevron-right" label="Next featured project" type="button"></calcite-button>
+            </div>
+          </div>
+          <div class="featured-track" id="featured-track" tabindex="0" aria-label="Featured projects"></div>
+          <p class="featured-hint">Browse the highlights, then explore the full collection below.</p>
         </div>
         <div class="filter-bar reveal" id="project-filters" role="group" aria-label="Filter projects">
           <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work</button>
@@ -488,6 +498,7 @@
                 <span>Angular</span>
                 <span>FastAPI</span>
                 <span>Flask</span>
+                <span>Esri Calcite 5.2</span>
               </span>
               <span class="skill-toggle" aria-hidden="true"></span>
             </summary>
@@ -495,6 +506,7 @@
             <dl class="skill-tools">
               <div><dt>React</dt><dd>Builds user interfaces from reusable components.</dd></div>
               <div><dt>Angular</dt><dd>Framework for building structured web applications with components and routing.</dd></div>
+              <div><dt>Esri Calcite 5.2 buttons and icons</dt><dd>Uses Calcite web components to build consistent buttons and icons for geospatial interfaces, with theme support and keyboard interaction.</dd></div>
               <div><dt>FastAPI</dt><dd>Python framework for building typed APIs with generated OpenAPI documentation.</dd></div>
               <div><dt>Flask</dt><dd>Lightweight Python framework for web applications and API endpoints.</dd></div>
               <div><dt>Tailwind CSS</dt><dd>Styles interfaces with utility classes.</dd></div>
@@ -773,8 +785,7 @@
 
   <dialog class="resume-dialog" id="resume-dialog" aria-labelledby="resume-dialog-title" aria-describedby="resume-dialog-intro">
     <div class="resume-dialog-shell">
-      <button class="dialog-close icon-button" id="resume-dialog-close" type="button" aria-label="Close résumé request form">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      <button class="dialog-close icon-button" id="resume-dialog-close" type="button" aria-label="Close résumé request form"><calcite-icon icon="x" scale="s" aria-hidden="true"></calcite-icon>
       </button>
       <p class="kicker">Résumé access</p>
       <h2 id="resume-dialog-title">Request my résumé.</h2>
@@ -803,8 +814,7 @@
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
     <div class="dialog-shell">
-      <button class="dialog-close icon-button" id="dialog-close" type="button" aria-label="Close project details">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      <button class="dialog-close icon-button" id="dialog-close" type="button" aria-label="Close project details"><calcite-icon icon="x" scale="s" aria-hidden="true"></calcite-icon>
       </button>
       <div class="dialog-image-wrap"><picture><source id="dialog-source-avif" type="image/avif"><img id="dialog-image" src="" sizes="(max-width: 1100px) calc(100vw - 28px), 1100px" alt="" decoding="async"></picture></div>
       <div class="dialog-content">
@@ -831,8 +841,7 @@
     <header class="detail-dialog-header">
       <h2 id="detail-dialog-title"></h2>
       <form method="dialog">
-        <button class="icon-button detail-dialog-close" type="submit" aria-label="Close details" autofocus>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        <button class="icon-button detail-dialog-close" type="submit" aria-label="Close details" autofocus><calcite-icon icon="x" scale="s" aria-hidden="true"></calcite-icon>
         </button>
       </form>
     </header>

@@ -372,6 +372,8 @@ const savedTheme = localStorage.getItem("portfolio-theme");
 root.dataset.theme = savedTheme === "light" ? "light" : "dark";
 
 function updateThemeControls() {
+  root.classList.toggle("calcite-mode-dark", root.dataset.theme === "dark");
+  root.classList.toggle("calcite-mode-light", root.dataset.theme === "light");
   const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
   themeToggles.forEach(button => {
     const label = `Switch to ${nextTheme} theme`;
@@ -404,7 +406,7 @@ menuToggle?.addEventListener("click", () => {
   document.body.classList.toggle("is-menu-open", open);
 });
 
-navLinks?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+navLinks?.querySelectorAll("a, calcite-button[href]").forEach(link => link.addEventListener("click", closeMenu));
 window.addEventListener("resize", () => { if (window.innerWidth > 1050) closeMenu(); });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && navLinks?.classList.contains("is-open")) {
@@ -425,6 +427,68 @@ function projectSrcset(project, format) {
       : width === project.imageWidth ? project.image : `${base}-${width}.webp`;
     return `${source} ${width}w`;
   }).join(", ");
+}
+
+// Tool links refer only to labels already present in the toolkit.
+const toolkitTerms = new Map();
+document.querySelectorAll("#skills .skill-tools dt").forEach((term, index) => {
+  term.id = term.id || `toolkit-tool-${index + 1}`;
+  const name = term.textContent.trim().toLowerCase();
+  if (!toolkitTerms.has(name)) toolkitTerms.set(name, term);
+});
+function projectToolLinks(project) {
+  return project.tools.map(tool => {
+    const term = toolkitTerms.get(tool.toLowerCase());
+    return term
+      ? `<a class="project-tool-link" href="#${term.id}" data-toolkit-target="${term.id}" aria-label="Explore ${tool} in the Technical Toolkit">${tool}<calcite-icon icon="arrow-right" scale="s" aria-hidden="true"></calcite-icon></a>`
+      : `<span class="project-tool-label">${tool}</span>`;
+  }).join("");
+}
+document.addEventListener("click", event => {
+  const link = event.target.closest("[data-toolkit-target]");
+  if (!link) return;
+  const term = document.getElementById(link.dataset.toolkitTarget);
+  if (!term) return;
+  const group = term.closest("details");
+  if (group) group.open = true;
+  term.tabIndex = -1;
+  term.focus({ preventScroll: true });
+  term.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+
+function renderFeaturedWork() {
+  const track = document.getElementById("featured-track");
+  if (!track) return;
+  const featured = projects.filter(project => project.featured).slice(0, 3);
+  track.innerHTML = featured.map((project, index) => `
+    <article class="featured-card" aria-label="${index + 1} of ${featured.length}">
+      <a class="featured-image-link" href="#work/${project.id}" data-project-id="${project.id}" aria-label="View ${project.title}">
+        <picture>
+          <source type="image/avif" srcset="${projectSrcset(project, "avif")}" sizes="(max-width: 700px) 88vw, 48vw">
+          <img src="${project.image}" srcset="${projectSrcset(project, "webp")}" sizes="(max-width: 700px) 88vw, 48vw" alt="${project.imageAlt}" width="${project.imageWidth}" height="${project.imageHeight}" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div class="featured-copy">
+        <p class="featured-meta"><span>${String(index + 1).padStart(2, "0")}</span><span>${project.sector}</span><span>${project.type}</span></p>
+        <h4><a href="#work/${project.id}" data-project-id="${project.id}">${project.title}</a></h4>
+        <p>${project.summary}</p>
+        <a class="story-open" href="#work/${project.id}" data-project-id="${project.id}">View project<calcite-icon icon="arrow-right" scale="s" aria-hidden="true"></calcite-icon></a>
+      </div>
+    </article>`).join("");
+  const previous = document.getElementById("featured-previous");
+  const next = document.getElementById("featured-next");
+  const updateControls = () => {
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  };
+  [previous, next].forEach((button, index) => button.addEventListener("click", () => {
+    const card = track.querySelector(".featured-card");
+    track.scrollBy({ left: (index ? 1 : -1) * (card.getBoundingClientRect().width + 24), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    updateControls();
+  }));
+  track.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  updateControls();
 }
 
 function renderProjects(filter = "all") {
@@ -453,8 +517,8 @@ function renderProjects(filter = "all") {
           `}
         </dl>
         <div class="story-footer">
-          <span class="story-tools">${project.tools.slice(0, 3).join(" · ")}</span>
-          <a class="story-open" href="#work/${project.id}" data-project-id="${project.id}" aria-label="Open ${project.title} case study">View case study &#8599;</a>
+          <div class="story-tools" aria-label="Project tools">${projectToolLinks(project)}</div>
+          <a class="story-open" href="#work/${project.id}" data-project-id="${project.id}" aria-label="Open ${project.title} case study">View case study <calcite-icon icon="launch" scale="s" aria-hidden="true"></calcite-icon></a>
         </div>
       </div>
       </div>
@@ -512,7 +576,7 @@ function openProject(project, trigger, updateUrl = true) {
   }
 }
 
-projectGrid?.addEventListener("click", event => {
+document.addEventListener("click", event => {
   const link = event.target.closest("a[data-project-id]");
   if (!link) return;
   event.preventDefault();
@@ -698,6 +762,7 @@ if (typeof detailDialog?.showModal === "function") {
 }
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
+renderFeaturedWork();
 renderProjects();
 observeReveals();
 updateScrollUI();
